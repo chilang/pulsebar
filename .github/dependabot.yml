@@ -1,0 +1,17 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    # Keeps the SHA-pinned actions (and their `# vX.Y.Z` comments) current.
+    # cooldown: a new release waits 7 days before Dependabot proposes it.
+    directories:
+      - "/"
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions-minor-patch:
+        update-types: ["minor", "patch"]
+        patterns: ["*"]
